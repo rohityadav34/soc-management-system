@@ -3,45 +3,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../redux/slice/authslice";
 import { toast } from "react-hot-toast";
-import { ShieldCheck, Home, UserCheck } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading } = useSelector((state) => state.auth);
-
-  // Demo accounts for showcasing the project — replace with your real demo credentials
-  const demoAccounts = [
-    {
-      role: "Admin",
-      icon: ShieldCheck,
-      email: "admin123@yopmail.com",
-      password: "admin@123",
-      color: "bg-indigo-500",
-    },
-    {
-      role: "Resident",
-      icon: Home,
-      email: "regident123@yopmail.com",
-      password: "resident@123",
-      color: "bg-emerald-500",
-    },
-    {
-      role: "Guard",
-      icon: UserCheck,
-      email: "guard123@yopmail.com",
-      password: "guard@123",
-      color: "bg-orange-500",
-    },
-  ];
-
-  const fillDemoCredentials = (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    toast.success("Demo credentials filled! Click Login.");
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -70,40 +40,6 @@ const Login = () => {
         <h2 className="text-3xl font-bold text-center text-slate-800 mb-2">Welcome Back</h2>
         <p className="text-slate-500 text-center text-sm mb-6">Society Management Portal</p>
 
-        {/* Demo Accounts Section */}
-        <div className="mb-6">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 text-center">
-            Try Demo Login
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            {demoAccounts.map((demo) => {
-              const Icon = demo.icon;
-              return (
-                <button
-                  key={demo.role}
-                  type="button"
-                  onClick={() => fillDemoCredentials(demo.email, demo.password)}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 transition-all group"
-                >
-                  <div className={`w-8 h-8 ${demo.color} rounded-lg flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-transform`}>
-                    <Icon size={16} />
-                  </div>
-                  <span className="text-[11px] font-medium text-slate-600">{demo.role}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="relative mb-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200"></div>
-          </div>
-          <div className="relative flex justify-center text-xs">
-            <span className="bg-white px-3 text-slate-400">or login manually</span>
-          </div>
-        </div>
-
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">Email Address</label>
@@ -119,14 +55,25 @@ const Login = () => {
 
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">Password</label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-xl outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm"
-              required
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full p-3 pr-11 border border-slate-200 rounded-xl outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer focus:outline-none transition-colors"
+                title={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           <button
