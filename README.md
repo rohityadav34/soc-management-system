@@ -11,6 +11,17 @@ A full-stack web application designed for residential societies and apartment co
 
 ---
 
+## 🔐 Demo Login Credentials
+
+Use the following credentials to access the live project:
+
+| Field     | Credentials |
+|---|---|
+| **Email** | `yadavrohit@gmail.com` |
+| **Password** | `password123` |
+
+**Note:** These credentials are provided for testing and demonstration purposes only.
+
 ## 📋 Prerequisites
 
 Make sure you have installed on your system:
