@@ -43,16 +43,16 @@ if (process.env.CLIENT_URL) {
 const checkOrigin = (origin, callback) => {
   // Allow requests with no origin (like mobile apps, curl, postman)
   if (!origin) return callback(null, true);
-  
+
   if (allowedOrigins.includes(origin)) {
     return callback(null, true);
   }
-  
+
   // Allow Vercel preview/deployment subdomains specifically for this project
   if (origin.endsWith('.vercel.app') && (origin.includes('soc-management-system') || origin.includes('rohit-yadavs-projects'))) {
     return callback(null, true);
   }
-  
+
   callback(null, false);
 };
 
@@ -63,12 +63,6 @@ const io = new Server(server, {
     credentials: true,
   },
 });
-
-// Database Connection
-connectDb();
-
-// Privacy Worker
-initPrivacyWorker();
 
 // Middleware
 app.use(express.json());
@@ -118,11 +112,19 @@ io.on('connection', (socket) => {
 notificationService.init(io);
 
 // Port
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+// Start server after MongoDB connects so background workers don't query before DB is ready
+const startServer = async () => {
+  await connectDb();
+  initPrivacyWorker();
+
+  server.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+  });
+};
+
+startServer();
 
 // Export
 module.exports.userConnectionDetails =
